@@ -73,3 +73,25 @@
 - **Ejecutado por:** Cristian Alarcon Gonzalez (cristianjussepalarcongonzalez@gmail.com)
 - **Resumen:** el "sigue" era apertura con doble clic (file:// bloquea fetch → 0 nodos). JSON de 13 features embebido en index.html + init() con fallback + badge de fuente (en vivo/embebidos).
 - **Evidencia:** jsdom en ambos modos → 13 nodos, 14 aristas, badge correcto, sin errores JS.
+
+## 2026-12-27 — 017 Dimensión ubicación (lectura) + anexo Streamlit
+
+- **Rama:** feature/017_dimension_ubicacion
+- **Status:** done (spec aprobado por el humano; commits convencionales
+  incrementales integrados a main a petición del humano)
+- **Ejecutado por:** Cristian Alarcon Gonzalez (cristianjussepalarcongonzalez@gmail.com)
+- **Resumen:** Lectores puros `read_dim_departamentos`/`read_dim_municipios`
+  en `etl/extract_ubicacion.py` (hoja agnóstica, alias hispanos, códigos como
+  texto con ceros preservados, omisión+logging, dedup estable, métricas
+  estructuradas y distribución R12 de `departamento_id` verbatim sin
+  reinterpretar). Integración en `main_dimensiones.py` sin añadir carga
+  nueva (R14: decisión documentada en `progress/impl_017_dimension_ubicacion.md`).
+  Anexo autorizado por el humano: `streamlit_app.py` sin DB + dependencia
+  en `requirements.txt`. Inventario corregido: 015 pasa a `done` (PR #1 ya
+  mergeado y constaba en este historial) y se recalculan contadores.
+- **Evidencia:** pytest unit+data_quality 43 passed; ruff/format OK;
+  compileall OK; smoke Streamlit headless HTTP 200. Detalle R↔Tests en
+  `progress/impl_017_dimension_ubicacion.md`.
+- **Pendiente:** resolución FK `departamento_id` contra
+  `tb_dim_departamento.id` en la feature de persistencia; 014 sigue
+  in_progress por decisión previa; 018 (ajuste dimensión tiempo) en cola.

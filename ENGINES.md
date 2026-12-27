@@ -17,5 +17,7 @@
 | # | Feature | Rama | Commit SHA | Fecha |
 | - | ------- | ---- | ---------- | ----- |
 | 15 | Dimensión sexo | feature/015_dimension_sexo | 2bc0de9 | 2026-09-17 |
+| 16 | Lectura de dimensión tiempo | feature/002_lectura_dim_tiempo | 3cec822 | 2026-09-17 |
+| 17 | Dimensión ubicación (lectura) + Streamlit | feature/017_dimension_ubicacion | 078527c | 2026-12-27 |
 
-> _Tabla actualizada el 2026-09-17. Pendiente de integración a la rama base a solicitud del humano._
+> _Tabla actualizada el 2026-12-27. 015/016 ya integradas a main (PR #1/#2); 017 integrada por commits incrementales a petición del humano._
